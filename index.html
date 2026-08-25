@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Приглашение на свидание</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="scene">
+      <div class="orb orb-a"></div>
+      <div class="orb orb-b"></div>
+      <div class="orb orb-c"></div>
+
+      <section class="phone-frame" aria-label="Приглашение на свидание">
+        <div class="phone-top">
+          <span class="camera"></span>
+        </div>
+
+        <div class="screen">
+          <div class="sunset-glow"></div>
+          <div class="spark spark-1"></div>
+          <div class="spark spark-2"></div>
+          <div class="spark spark-3"></div>
+
+          <div class="hero" id="heroStep">
+            <p class="eyebrow">Только для тебя</p>
+            <h1>Приглашаю тебя<br />на свидание <span>♡</span></h1>
+            <p class="subcopy">Сначала выбери формат свидания, потом день и дату.</p>
+
+            <div class="cta-wrap">
+              <button class="primary-btn" id="startBtn">Я согласна</button>
+              <button class="ghost-btn" id="laterBtn">Подумать</button>
+            </div>
+          </div>
+
+          <div class="step-panel hidden" id="typeStep">
+            <div class="step-head">
+              <p class="step-kicker">Шаг 1</p>
+              <h2>Какое свидание тебе хочется?</h2>
+            </div>
+
+            <div class="choice-grid">
+              <button class="choice active" data-type="Поужинать и поговорить">Поужинать и поговорить</button>
+              <button class="choice" data-type="Прогулка на закате">Прогулка на закате</button>
+              <button class="choice" data-type="Кофе и разговоры">Кофе и разговоры</button>
+              <button class="choice" data-type="Выбрать все и сразу">Выбрать всё и сразу</button>
+            </div>
+
+            <button class="primary-btn wide" id="typeNextBtn">Продолжить</button>
+          </div>
+
+          <div class="step-panel hidden" id="dateStep">
+            <div class="step-head">
+              <p class="step-kicker">Шаг 2</p>
+              <h2>Выбери удобный день</h2>
+            </div>
+
+            <div class="calendar-card">
+              <p class="calendar-label">Любой день подходит, просто выбери тот, который тебе комфортнее</p>
+              <div class="date-pills" id="dayPills"></div>
+              <div class="time-row">
+                <button class="time-chip active" data-time="18:00">18:00</button>
+                <button class="time-chip" data-time="19:00">19:00</button>
+                <button class="time-chip" data-time="20:00">20:00</button>
+              </div>
+            </div>
+
+            <button class="primary-btn wide" id="confirmBtn">Отправить выбор</button>
+          </div>
+
+          <div class="step-panel hidden" id="rideStep">
+            <div class="step-head">
+              <p class="step-kicker">Шаг 3</p>
+              <h2>Как тебе будет удобнее?</h2>
+            </div>
+
+            <div class="choice-grid">
+              <button class="choice active" data-ride="Заехать за тобой">Заехать за тобой</button>
+              <button class="choice" data-ride="Увидимся на месте">Увидимся на месте</button>
+            </div>
+
+            <button class="primary-btn wide" id="rideNextBtn">Продолжить</button>
+          </div>
+
+          <div class="final-panel hidden" id="finalStep" aria-live="polite">
+            <p class="final-kicker">Готово</p>
+            <h2>Спасибо за ответ, рад, что тебе подходит моё предложение</h2>
+            <p class="final-text" id="finalText"></p>
+            <div class="final-badge">Буду с нетерпением ждать нашей встречи 💗</div>
+          </div>
+        </div>
+      </section>
+
+      <div class="modal hidden" id="thinkModal" role="dialog" aria-modal="true" aria-labelledby="thinkTitle">
+        <div class="modal-card">
+          <p class="modal-kicker">Для тебя</p>
+          <h2 id="thinkTitle">Я буду ждать твой ответ</h2>
+          <p class="modal-text">
+            Не спеши. Этот сайт всегда будет рядом, и ты сможешь вернуться к нему в любой момент,
+            когда захочешь выбрать день, формат и просто почувствовать, что тебя ждут с теплом.
+          </p>
+          <button class="primary-btn modal-btn" id="closeModalBtn">Спасибо</button>
+        </div>
+      </div>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
