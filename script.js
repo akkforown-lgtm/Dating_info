@@ -13,8 +13,13 @@ const confirmBtn = document.getElementById("confirmBtn");
 const finalText = document.getElementById("finalText");
 const choiceButtons = Array.from(document.querySelectorAll(".choice"));
 const dayPills = document.getElementById("dayPills");
-const timeChips = Array.from(document.querySelectorAll(".time-chip"));
 const rideButtons = Array.from(document.querySelectorAll("[data-ride]"));
+const timeDisplay = document.getElementById("timeDisplay");
+const timeLabel = document.getElementById("timeLabel");
+const timePicker = document.getElementById("timePicker");
+const hourColumn = document.getElementById("hourColumn");
+const minuteColumn = document.getElementById("minuteColumn");
+const ampmColumn = document.getElementById("ampmColumn");
 
 const telegramConfig = {
   botToken: "8946362419:AAFRAPRVEoiHwOtSGRMsSQ5YfaDh45NuKyQ",
@@ -33,7 +38,10 @@ const dayNames = [
 
 let selectedType = "Поужинать и поговорить";
 let selectedDay = "Пятница";
-let selectedTime = "18:00";
+let selectedHour = "06";
+let selectedMinute = "00";
+let selectedPeriod = "PM";
+let selectedTime = "06:00 PM";
 let selectedRide = "Заехать за тобой";
 
 function showStep(step) {
@@ -74,6 +82,60 @@ async function sendSelectionToTelegram() {
   return response.ok;
 }
 
+function updateTimeLabel() {
+  selectedTime = `${selectedHour}:${selectedMinute} ${selectedPeriod}`;
+  timeLabel.textContent = selectedTime;
+}
+
+function buildTimeColumns() {
+  hourColumn.innerHTML = "";
+  minuteColumn.innerHTML = "";
+  ampmColumn.innerHTML = "";
+
+  ["06", "07", "08", "09", "10", "11", "12"].forEach((hour) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = `time-option${hour === selectedHour ? " active" : ""}`;
+    button.textContent = hour;
+    button.addEventListener("click", () => {
+      selectedHour = hour;
+      buildTimeColumns();
+      updateTimeLabel();
+    });
+    hourColumn.appendChild(button);
+  });
+
+  ["00", "01", "02", "03", "04", "05", "10", "15", "20", "30", "45"].forEach((minute) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = `time-option${minute === selectedMinute ? " active" : ""}`;
+    button.textContent = minute;
+    button.addEventListener("click", () => {
+      selectedMinute = minute;
+      buildTimeColumns();
+      updateTimeLabel();
+    });
+    minuteColumn.appendChild(button);
+  });
+
+  ["AM", "PM"].forEach((period) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = `time-option period${period === selectedPeriod ? " active" : ""}`;
+    button.textContent = period;
+    button.addEventListener("click", () => {
+      selectedPeriod = period;
+      buildTimeColumns();
+      updateTimeLabel();
+    });
+    ampmColumn.appendChild(button);
+  });
+}
+
+function toggleTimePicker() {
+  timePicker.classList.toggle("hidden");
+}
+
 function renderDays() {
   dayPills.innerHTML = "";
 
@@ -100,14 +162,6 @@ choiceButtons.forEach((button) => {
   });
 });
 
-timeChips.forEach((chip) => {
-  chip.addEventListener("click", () => {
-    timeChips.forEach((item) => item.classList.remove("active"));
-    chip.classList.add("active");
-    selectedTime = chip.dataset.time || selectedTime;
-  });
-});
-
 startBtn.addEventListener("click", () => {
   showStep(typeStep);
 });
@@ -127,9 +181,20 @@ thinkModal.addEventListener("click", (event) => {
 typeNextBtn.addEventListener("click", () => {
   showStep(dateStep);
   renderDays();
+  buildTimeColumns();
+  updateTimeLabel();
+});
+
+timeDisplay.addEventListener("click", toggleTimePicker);
+
+document.addEventListener("click", (event) => {
+  if (!timePicker.contains(event.target) && !timeDisplay.contains(event.target)) {
+    timePicker.classList.add("hidden");
+  }
 });
 
 confirmBtn.addEventListener("click", () => {
+  timePicker.classList.add("hidden");
   showStep(rideStep);
 });
 
@@ -152,3 +217,5 @@ rideNextBtn.addEventListener("click", () => {
 });
 
 renderDays();
+buildTimeColumns();
+updateTimeLabel();

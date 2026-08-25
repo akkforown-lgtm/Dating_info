@@ -65,10 +65,17 @@
             <div class="calendar-card">
               <p class="calendar-label">Любой день подходит, просто выбери тот, который тебе комфортнее</p>
               <div class="date-pills" id="dayPills"></div>
-              <div class="time-row">
-                <button class="time-chip active" data-time="18:00">18:00</button>
-                <button class="time-chip" data-time="19:00">19:00</button>
-                <button class="time-chip" data-time="20:00">20:00</button>
+              <button class="time-display" id="timeDisplay" type="button">
+                <span id="timeLabel">18:00 PM</span>
+                <span class="time-display__icon">◷</span>
+              </button>
+
+              <div class="time-picker hidden" id="timePicker" aria-label="Выбор времени">
+                <div class="time-picker__columns">
+                  <div class="time-column" id="hourColumn"></div>
+                  <div class="time-column" id="minuteColumn"></div>
+                  <div class="time-column" id="ampmColumn"></div>
+                </div>
               </div>
             </div>
 

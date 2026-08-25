@@ -331,6 +331,70 @@ h1 span {
   margin-top: 14px;
 }
 
+.time-display {
+  width: 100%;
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(255,255,255,0.08);
+  color: var(--text);
+  font: inherit;
+  outline: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+}
+
+.time-display__icon {
+  opacity: 0.9;
+}
+
+.time-picker {
+  margin-top: 12px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.96);
+  color: #0f1220;
+  padding: 12px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.28);
+}
+
+.time-picker__columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr 0.7fr;
+  gap: 8px;
+}
+
+.time-column {
+  max-height: 220px;
+  overflow: auto;
+  display: grid;
+  gap: 6px;
+  padding-right: 4px;
+}
+
+.time-option {
+  border: none;
+  background: transparent;
+  color: #111;
+  border-radius: 10px;
+  padding: 10px 8px;
+  text-align: center;
+  font: inherit;
+  cursor: pointer;
+}
+
+.time-option.active {
+  background: #0b7cff;
+  color: white;
+}
+
+.time-option.period.active {
+  background: #0b7cff;
+  color: white;
+}
+
 .final-text {
   margin: 0;
   color: var(--muted);
