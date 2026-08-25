@@ -354,10 +354,14 @@ h1 span {
 .time-picker {
   margin-top: 12px;
   border-radius: 18px;
-  background: rgba(255, 255, 255, 0.96);
-  color: #0f1220;
+  background:
+    linear-gradient(180deg, rgba(34, 18, 28, 0.98), rgba(18, 10, 18, 0.98));
+  color: var(--text);
   padding: 12px;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.28);
+  box-shadow:
+    0 20px 40px rgba(0, 0, 0, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .time-picker__columns {
@@ -377,22 +381,42 @@ h1 span {
 .time-option {
   border: none;
   background: transparent;
-  color: #111;
-  border-radius: 10px;
+  color: rgba(255, 248, 251, 0.92);
+  border-radius: 12px;
   padding: 10px 8px;
   text-align: center;
   font: inherit;
   cursor: pointer;
+  transition: background 150ms ease, color 150ms ease, transform 150ms ease;
+}
+
+.time-option:hover {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.06);
 }
 
 .time-option.active {
-  background: #0b7cff;
+  background: linear-gradient(135deg, rgba(255, 77, 125, 0.9), rgba(255, 138, 91, 0.92));
   color: white;
 }
 
 .time-option.period.active {
-  background: #0b7cff;
+  background: linear-gradient(135deg, rgba(255, 77, 125, 0.9), rgba(255, 138, 91, 0.92));
   color: white;
+}
+
+.time-column::-webkit-scrollbar {
+  width: 8px;
+}
+
+.time-column::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 999px;
+}
+
+.time-column::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
 }
 
 .final-text {
